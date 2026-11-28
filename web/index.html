@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>LabManager · GPU 监控</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell bar-layout">
+      <a class="brand" href="/" aria-label="LabManager 首页"><span class="mark" aria-hidden="true">L</span>LabManager</a>
+      <span class="local"><span></span>本机监控</span>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="page-head">
+      <div>
+        <h1>GPU 监控</h1>
+        <p>查看实验室主机的 GPU、运行进程和系统资源。</p>
+      </div>
+      <button id="add-host" class="primary" type="button"><span aria-hidden="true">＋</span> 添加主机</button>
+    </div>
+    <dl class="summary" aria-label="主机概览">
+      <div><dt>主机总数</dt><dd id="total">—</dd></div>
+      <div><dt>在线</dt><dd id="online" class="positive">—</dd></div>
+      <div><dt>疑似空闲</dt><dd id="idle" class="positive">—</dd></div>
+      <div><dt>磁盘预警主机</dt><dd id="disk-warnings" class="caution">—</dd></div>
+    </dl>
+    <section aria-labelledby="hosts-title">
+      <div class="section-head">
+        <div>
+          <h2 id="hosts-title">主机列表</h2>
+          <p id="updated" role="status">正在采集初始数据…</p>
+        </div>
+        <div class="controls">
+          <label class="checkbox"><input id="only-idle" type="checkbox"> 只看疑似空闲</label>
+          <label class="refresh-label">自动刷新
+            <select id="interval">
+              <option value="15">15 秒</option>
+              <option value="30" selected>30 秒</option>
+              <option value="60">60 秒</option>
+              <option value="0">关闭</option>
+            </select>
+          </label>
+          <button id="refresh" class="secondary" type="button">立即刷新</button>
+        </div>
+      </div>
+      <p id="filter-hint" class="hint" hidden></p>
+      <p id="global-error" class="message error" role="alert" hidden></p>
+      <div id="hosts" class="hosts" aria-busy="true">
+        <p class="empty">正在连接已配置的主机…</p>
+      </div>
+    </section>
+  </main>
+  <dialog id="add-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title">添加 SSH 主机</h2>
+      <button id="close-dialog" class="icon-button" type="button" aria-label="关闭">×</button>
+    </div>
+    <p class="dialog-description">验证后，主机会加入本机列表，并在下次启动时自动监控。</p>
+    <form id="address-form" autocomplete="off">
+      <div class="field-pair">
+        <label>IP 地址<input name="address" placeholder="例如 192.168.1.10" required maxlength="64" autofocus></label>
+        <label>SSH 端口<input name="port" type="number" value="22" min="1" max="65535" required></label>
+      </div>
+      <label>SSH 用户名<input name="user" placeholder="远端登录用户名" required maxlength="64"></label>
+      <label>显示名称 <span class="muted">（可选）</span><input name="label" maxlength="80" placeholder="默认显示远端主机名"></label>
+      <div class="dialog-actions"><button class="primary" type="submit">获取 SSH 指纹</button></div>
+    </form>
+    <form id="password-form" autocomplete="off" hidden>
+      <div class="fingerprint">
+        <strong>SSH 主机指纹</strong>
+        <span id="fingerprint" class="mono"></span>
+        <span>请与管理员提供的指纹核对。</span>
+      </div>
+      <label class="checkbox"><input name="confirmed" type="checkbox" required> 我已核对并信任此指纹</label>
+      <label>SSH 密码<input name="password" type="password" autocomplete="new-password" required maxlength="512"></label>
+      <div class="dialog-actions">
+        <button id="back" class="secondary" type="button">上一步</button>
+        <button class="primary" type="submit">验证并保存</button>
+      </div>
+    </form>
+    <p id="form-error" class="message error" role="alert" hidden></p>
+  </dialog>
+</body>
+</html>

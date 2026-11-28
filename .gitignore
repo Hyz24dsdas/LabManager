@@ -1,0 +1,10 @@
+hosts.local.json
+.labmanager/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+id_ed25519*
+*.pem
+*.key

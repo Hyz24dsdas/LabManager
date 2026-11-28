@@ -1,0 +1,15 @@
+{
+  "idle_utilization_percent": 5,
+  "idle_memory_mib": 512,
+  "disk_warning_percent": 90,
+  "disk_critical_percent": 95,
+  "hosts": [
+    {
+      "address": "192.0.2.10",
+      "user": "labuser",
+      "label": "GPU 节点",
+      "port": 22,
+      "identity": "~/.ssh/id_ed25519_lab"
+    }
+  ]
+}
